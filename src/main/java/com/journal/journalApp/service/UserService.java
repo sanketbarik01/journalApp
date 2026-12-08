@@ -62,4 +62,17 @@ public class UserService {
     public User findByUserName(String userName){
         return userRepository.findByUserName(userName);
     }
+
+    public boolean saveAdmin(User user){
+        try{
+            user.setPassword(passwordEncoder.encode(user.getPassword()));
+            user.setRoles(Arrays.asList("Admin"));
+            userRepository.save(user);
+            return true;
+        }
+        catch (Exception e){
+            log.error("Error occured for {} :",user.getUserName(),e);
+            return false;
+        }
+    }
 }
