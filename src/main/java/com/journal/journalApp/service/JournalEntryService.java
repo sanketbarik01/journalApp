@@ -24,6 +24,7 @@ public class JournalEntryService {
 
     @Autowired
     private UserRepository userRepository;
+
     @Autowired
     private UserService userService;
 

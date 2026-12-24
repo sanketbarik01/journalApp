@@ -4,6 +4,8 @@ import com.journal.journalApp.entity.JournalEntry;
 import com.journal.journalApp.entity.User;
 import com.journal.journalApp.service.JournalEntryService;
 import com.journal.journalApp.service.UserService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -18,6 +20,7 @@ import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/journal")
+@Tag(name = "Journal APIs",description = "Read update & delete user")
 public class JournalEntryControllerV2 {
 
     @Autowired
@@ -27,13 +30,14 @@ public class JournalEntryControllerV2 {
     private UserService userService;
 
     @GetMapping
+    @Operation(summary = "Get all journal entries of user")
     public ResponseEntity<?> getAllJournalEntriesOfUser(){
         Authentication authentication =  SecurityContextHolder.getContext().getAuthentication();
         String userName = authentication.getName();
         User user = userService.findByUserName(userName);
         List<JournalEntry> all = user.getJournalEntries();
         if(all != null && !all.isEmpty()){
-            return new ResponseEntity<>(HttpStatus.OK);
+            return new ResponseEntity<>(all,HttpStatus.OK);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);
     }
