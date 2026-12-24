@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: journalApp
+  data:
+    mongodb:
+      database: journaldb
+      uri: ${MONGODB_URI}
+      auto-index-creation: true
+  redis:
+    host: localhost
+    port: 6379
+
+#server:
+#  port: 8080
+#  servlet:
+#    context-path: /journal
