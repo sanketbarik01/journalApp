@@ -32,6 +32,11 @@ public class PublicController {
     @Autowired
     private AuthenticationManager authenticationManager;
 
+    @GetMapping("/")
+    public String home() {
+        return "Journal App is running successfully!";
+    }
+
     @GetMapping("/health-check")
     public  String healthCheck(){
         return "OK";
