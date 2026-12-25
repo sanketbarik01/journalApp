@@ -22,7 +22,9 @@ public class SwaggerConfig {
                         .description("By Sanket")
                 )
                 .servers(List.of(new Server().url("http://localhost:8080").description("local"),
-                                new Server().url("http://localhost:8082").description("Live")))
+                                new Server().url("http://localhost:8082").description("Live"),
+                                new Server()
+                                    .url("https://journalapp-t12i.onrender.com").description("Render Live")))
                 .tags(List.of(
                         new Tag().name("Public APIs"),
                         new Tag().name("User APIs"),
