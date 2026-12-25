@@ -1,39 +1,70 @@
+#spring:
+#  profiles:
+#    active: ${SPRING_PROFILES_ACTIVE:dev}
+#
+#  kafka:
+#    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
+#
+#    producer:
+#      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+#      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+#
+#    consumer:
+#      group-id: weekly-sentiment-group
+#      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+#      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+#      properties:
+#        spring:
+#          json:
+#            trusted:
+#              packages: com.journal.journalApp.model
+#
+#    properties:
+#      sasl:
+#        mechanism: PLAIN
+#        jaas:
+#          config: >-
+#            org.apache.kafka.common.security.plain.PlainLoginModule required
+#            username="${KAFKA_API_KEY}"
+#            password="${KAFKA_API_SECRET}";
+#      security:
+#        protocol: SASL_SSL
+#
+#      session:
+#        timeout:
+#          ms: 45000
+#
+#logging:
+#  level:
+#    com:
+#      journal:
+#        journalApp: DEBUG
+#
+#weather:
+#  api:
+#    key: ${WEATHER_API_KEY}
+#
+#server:
+#  port: ${PORT:8080}
+#
+#client:
+#  id: ${KAFKA_CLIENT_ID}
+
+
 spring:
+  application:
+    name: journalApp
+
   profiles:
     active: ${SPRING_PROFILES_ACTIVE:dev}
+  mongodb:
+    database: journaldb
+    uri: ${MONGODB_URI}
+    auto-index-creation: true
 
-
-  kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS}
-
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-
-    consumer:
-      group-id: weekly-sentiment-group
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      properties:
-        spring:
-          json:
-            trusted:
-              packages: com.journal.journalApp.model
-
-    properties:
-      sasl:
-        mechanism: PLAIN
-        jaas:
-          config: >-
-            org.apache.kafka.common.security.plain.PlainLoginModule required
-            username="${KAFKA_API_KEY}"
-            password="${KAFKA_API_SECRET}";
-      security:
-        protocol: SASL_SSL
-
-      session:
-        timeout:
-          ms: 45000
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
 
 logging:
   level:
@@ -41,12 +72,5 @@ logging:
       journal:
         journalApp: DEBUG
 
-weather:
-  api:
-    key: ${WEATHER_API_KEY}
-
 server:
   port: ${PORT:8080}
-
-client:
-  id: ${KAFKA_CLIENT_ID}
